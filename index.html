@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azim Sefa — Pide, Lahmacun &amp; Kebap Salonu | Antalya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #140f0c;
+      --bg-surface: #241a14;
+      --bg-card: #1c1410;
+      --bg-elevated: #2e2119;
+      --accent: #d97706;
+      --accent-hover: #f59e0b;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --accent-border: rgba(217, 119, 6, 0.36);
+      --text-main: #f5efe6;
+      --text-muted: #a89c8e;
+      --text-dim: #7c7165;
+      --border-subtle: rgba(245, 239, 230, 0.09);
+      --border-strong: rgba(245, 239, 230, 0.18);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .font-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Üst Bilgi ve Doğrudan Arama Şeridi */
+    .top-utility {
+      background: #0e0a08;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .top-utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+    }
+
+    .phone-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.79rem;
+      transition: all 0.2s ease;
+    }
+
+    .phone-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .zone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-hover);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Ana Navigasyon */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(20, 15, 12, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 74px;
+      padding: 10px 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #9a3412);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .btn-admin {
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--accent-hover);
+      border-color: var(--accent-border);
+    }
+
+    .btn-admin:hover {
+      background: rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #b45309);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .count-chip {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-box {
+      background: radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.22), transparent 52%),
+                  linear-gradient(145deg, var(--bg-surface), var(--bg-card));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 span {
+      color: var(--accent-hover);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .delivery-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .delivery-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .delivery-card .sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    .input[readonly] {
+      opacity: 0.82;
+      background: #17110e;
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+
+    .district-note {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    /* Canlı Sipariş Takibi Bölümü */
+    .tracking-section {
+      padding: 10px 0 22px;
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .order-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .step-item.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--text-main);
+    }
+
+    .step-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+
+    /* Kategori Çubuğu (İlk açılışta hiçbir kategori seçili değil) */
+    .menu-section {
+      padding: 14px 0 42px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .category-block {
+      margin-bottom: 32px;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-title h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .category-title span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+
+    .product-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .product-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .product-info h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .product-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-tag {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent-hover);
+      margin-top: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .step-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .step-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* İletişim ve Alt Bilgi */
+    footer.site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--accent-hover);
+    }
+
+    .footer-col p, .footer-col li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .tel-link {
+      display: inline-block;
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 3px 0;
+    }
+
+    .tel-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Sepet Çekmecesi */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open, .modal-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-backdrop.cart-mode {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-float);
+    }
+
+    .drawer-head, .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-head h3, .modal-head h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cart-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cart-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .total-row span:last-child {
+      color: var(--accent-hover);
+      font-size: 1.2rem;
+    }
+
+    /* Modal Kutusu */
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-card.wide {
+      max-width: 880px;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: #1f2937;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .google-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin: 12px 0;
+      position: relative;
+    }
+
+    .code-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .code-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* Yönetici Tablosu */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .admin-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      background: var(--bg-card);
+    }
+
+    /* Toast Bildirimi */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-box {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-actions {
+        justify-content: space-between;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Telefon & Teslimat Bölgesi Şeridi -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="phone-strip">
+        <a class="phone-pill" href="tel:02423313534">📞 331 35 34</a>
+        <a class="phone-pill" href="tel:02422215598">📞 221 55 98</a>
+        <a class="phone-pill" href="tel:05439286056">📱 0543 928 60 56</a>
+        <a class="phone-pill" href="tel:05432898654">📱 0543 289 86 54</a>
+        <a class="phone-pill" href="tel:05380375718">📱 0538 037 57 18</a>
+        <a class="phone-pill" href="tel:05321360000">📱 0532 136 ...</a>
+      </div>
+      <div class="zone-badge">📍 Yalnızca Antalya — Seçili 7 Bölgeye Teslimat</div>
+    </div>
+  </div>
+
+  <!-- Üst Menü -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#top">
+        <div class="brand-mark font-brand">AS</div>
+        <div class="brand-text">
+          <h1 class="font-brand">AZİM SEFA</h1>
+          <p>Pide, Lahmacun &amp; Kebap Salonu • Mehmet Usta'nın Yeri</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="#canli-takip">Canlı Takip</a>
+        <button class="btn btn-admin btn-sm" id="adminBtn" type="button" onclick="openAdminModal()">
+          Yönetici Paneli
+        </button>
+        <button class="btn btn-ghost btn-sm" id="authBtn" type="button" onclick="openAuthModal('login')">
+          Giriş / Kaydol
+        </button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="openCartDrawer()">
+          Sepet <span class="count-chip" id="cartCountChip">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Antalya Teslimat Konum Seçimi -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-box">
+        <div>
+          <div class="hero-tag">🔥 Odun Ateşinde Lezzet • Damak Tadını Bilenlerin Mekanı</div>
+          <h2><span>Azim Sefa</span> Pide, Lahmacun &amp; Kebap Salonu</h2>
+          <p>
+            Çamlıbel Mah. Antalya Bulvarı No:174 Kepez / Antalya adresindeki lezzetlerimiz,
+            yalnızca belirlenen Antalya bölgelerine kapınıza gelir. Kebap ve pidelerde
+            sepete ekledikten sonra porsiyonu <strong>1 → 1.5 → 2 → 2.5</strong> şeklinde 0.5'er artırabilirsiniz.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#menu-alani">Menüyü İncele</a>
+            <a class="btn btn-ghost" href="tel:05439286056">Hemen Ara: 0543 928 60 56</a>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <h3>Teslimat Konumu (Sadece Antalya)</h3>
+          <p class="sub">Şehir sabit Antalya'dır; sipariş verebileceğiniz semt/mahalle seçin.</p>
+
+          <div class="field-group">
+            <label for="cityFixed">Şehir</label>
+            <input class="input" id="cityFixed" type="text" value="Antalya" readonly />
+          </div>
+
+          <div class="field-group">
+            <label for="districtSelect">Bölge / Mahalle Seçin</label>
+            <select class="select" id="districtSelect" onchange="handleDistrictChange(this.value)">
+              <option value="">Bölge seçiniz...</option>
+              <option value="Otogar">Otogar</option>
+              <option value="Kanal Mahallesi">Kanal Mahallesi</option>
+              <option value="Fatih Mahallesi">Fatih Mahallesi</option>
+              <option value="Göçerler Mahallesi">Göçerler Mahallesi</option>
+              <option value="Ünsal Mahallesi">Ünsal Mahallesi</option>
+              <option value="SurYapı">SurYapı</option>
+              <option value="Sanayi">Sanayi</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="streetAddress">Açık Adres (Sokak / Bina / Kapı No)</label>
+            <input class="input" id="streetAddress" type="text" placeholder="Örn: 4210 Sok. No: 12 Daire: 4" oninput="handleAddressChange(this.value)" />
+          </div>
+
+          <p class="district-note">
+            Teslimat sınırları: Otogar, Kanal Mah., Fatih Mah., Göçerler Mah., Ünsal Mah., SurYapı ve Sanayi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kişiye Özel Canlı Sipariş Takibi -->
+  <section class="tracking-section" id="canli-takip">
+    <div class="container">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <h3>Canlı Sipariş Takibi</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">
+              Sipariş verdiğinizde yalnızca kendi hesabınıza/oturumunuza ait sipariş burada görünür.
+            </p>
+          </div>
+          <span class="status-pill" id="activeUserBadge">Misafir Oturum</span>
+        </div>
+        <div id="userOrdersContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menü Alanı -->
+  <section class="menu-section" id="menu-alani">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Menümüz</h2>
+          <p>İlk açılışta tüm kategoriler açık ve hiçbir seçenek seçili değildir. İstediğiniz ürünü sepete ekleyin.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="selectCategory('ALL')">
+          Tüm Kategorileri Göster
+        </button>
+      </div>
+
+      <!-- Kategori Filtre Butonları (İlk açılışta hiçbiri seçili değil) -->
+      <div class="category-bar" id="categoryBar"></div>
+
+      <!-- Menü Kartları -->
+      <div id="menuContainer"></div>
+    </div>
+  </section>
+
+  <!-- İletişim & Footer -->
+  <footer class="site-footer" id="iletisim">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 class="font-brand">AZİM SEFA</h4>
+        <p>Pide, Lahmacun &amp; Kebap Salonu — Mehmet Usta'nın Yeri</p>
+        <p>"Kalite, Hijyenik Güleryüzlü Hizmet — Damak tadını bilenlerin mekanı"</p>
+        <p>Kredi Kartı Geçerlidir • Katkısız Doğal Lezzetler</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Adres</h4>
+        <p>Çamlıbel Mah. Antalya Bulvarı No:174</p>
+        <p>Kepez / ANTALYA</p>
+        <p>Teslimat: Otogar, Kanal Mah., Fatih Mah., Göçerler Mah., Ünsal Mah., SurYapı, Sanayi</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Telefon Numaraları (Dokun &amp; Ara)</h4>
+        <ul>
+          <li><a class="tel-link" href="tel:02423313534">0242 331 35 34</a></li>
+          <li><a class="tel-link" href="tel:02422215598">0242 221 55 98</a></li>
+          <li><a class="tel-link" href="tel:05439286056">0543 928 60 56</a></li>
+          <li><a class="tel-link" href="tel:05432898654">0543 289 86 54</a></li>
+          <li><a class="tel-link" href="tel:05380375718">0538 037 57 18</a></li>
+          <li><a class="tel-link" href="tel:05321360000">0532 136 ... (Usta Hattı)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sepet Çekmecesi -->
+  <div class="drawer-backdrop cart-mode" id="cartBackdrop" onclick="closeCartOnBackdrop(event)">
+    <aside class="cart-drawer" aria-label="Sepet">
+      <div class="drawer-head">
+        <h3>Sepetim</h3>
+        <button class="close-x" type="button" onclick="closeCartDrawer()">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>Genel Toplam</span>
+          <span id="cartTotalText">₺0</span>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" type="button" onclick="submitOrder()">
+          Siparişi Tamamla
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Giriş / Kaydol Modalı -->
+  <div class="modal-backdrop" id="authBackdrop" onclick="closeAuthOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Giriş Yap veya Kaydol</h3>
+        <button class="close-x" type="button" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="google-btn" type="button" onclick="loginWithGoogleDemo()">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          Google ile Devam Et
+        </button>
+
+        <div class="tabs-row">
+          <button class="tab-btn active" id="tabLogin" type="button" onclick="switchAuthTab('login')">Giriş Yap</button>
+          <button class="tab-btn" id="tabRegister" type="button" onclick="switchAuthTab('register')">Kaydol</button>
+        </div>
+
+        <!-- Giriş Formu: Ad, E-posta veya Telefon + Şifre -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <div class="field-group">
+            <label for="loginIdentifier">Ad, E-posta veya Telefon Numarası</label>
+            <input class="input" id="loginIdentifier" type="text" required placeholder="Örn: Azimsefapks.1907@gmail.com veya 05xx..." />
+          </div>
+          <div class="field-group">
+            <label for="loginPassword">Şifre</label>
+            <input class="input" id="loginPassword" type="password" required placeholder="Şifrenizi girin" />
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" type="submit">Giriş Yap</button>
+        </form>
+
+        <!-- Kayıt Formu: E-posta (kod doğrulamalı) veya Telefon + Ad + Şifre -->
+        <form id="registerForm" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+          <div class="field-group">
+            <label>Kayıt Yöntemi</label>
+            <div style="display: flex; gap: 8px;">
+              <button class="tab-btn active" id="regMethodEmail" type="button" onclick="setRegisterMethod('email')">E-posta ile</button>
+              <button class="tab-btn" id="regMethodPhone" type="button" onclick="setRegisterMethod('phone')">Telefon ile</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regName">Ad Soyad</label>
+            <input class="input" id="regName" type="text" required placeholder="Adınızı yazın" />
+          </div>
+
+          <div class="field-group" id="regEmailGroup">
+            <label for="regEmail">E-posta Adresi</label>
+            <div style="display: flex; gap: 8px;">
+              <input class="input" id="regEmail" type="email" placeholder="ornek@mail.com" />
+              <button class="btn btn-ghost btn-sm" type="button" onclick="sendVerificationCode()">Kod Gönder</button>
+            </div>
+          </div>
+
+          <div class="field-group" id="regPhoneGroup" style="display: none;">
+            <label for="regPhone">Telefon Numarası</label>
+            <input class="input" id="regPhone" type="tel" placeholder="05xx xxx xx xx" />
+          </div>
+
+          <div class="code-box" id="verificationCodeBox" style="display: none;">
+            <div>E-postanıza doğrulama kodu gönderildi (Demo Kod):</div>
+            <span class="code-badge" id="generatedCodeText">------</span>
+            <div class="field-group" style="margin-top: 10px; margin-bottom: 0;">
+              <label for="regCodeInput">6 Haneli Doğrulama Kodu</label>
+              <input class="input" id="regCodeInput" type="text" maxlength="6" placeholder="Kodu girin" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Şifre Belirleyin</label>
+            <input class="input" id="regPassword" type="password" required minlength="4" placeholder="Şifre oluşturun" />
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%;" type="submit">Kaydı Tamamla</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yönetici Paneli Modalı -->
+  <div class="modal-backdrop" id="adminBackdrop" onclick="closeAdminOnBackdrop(event)">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>Yönetici Paneli — Azim Sefa</h3>
+        <button class="close-x" type="button" onclick="closeAdminModal()">✕</button>
+      </div>
+      <div class="modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const ADMIN_EMAIL = 'azimsefapks.1907@gmail.com';
+    const ALLOWED_DISTRICTS = [
+      'Otogar',
+      'Kanal Mahallesi',
+      'Fatih Mahallesi',
+      'Göçerler Mahallesi',
+      'Ünsal Mahallesi',
+      'SurYapı',
+      'Sanayi'
+    ];
+
+    const ORDER_STEPS = [
+      'Sipariş Alındı',
+      'Hazırlanıyor',
+      'Kurye Yolda',
+      'Teslim Edildi'
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'pide', name: 'Pide Çeşitleri', step: 0.5 },
+      { id: 'kebap', name: 'Kebap Çeşitleri', step: 0.5 },
+      { id: 'kiremit', name: 'Kiremit Çeşitleri', step: 1 },
+      { id: 'durum', name: 'Dürüm Çeşitleri', step: 1 },
+      { id: 'corba', name: 'Çorba Çeşitleri', step: 1 },
+      { id: 'ekstra', name: 'Ekstralar', step: 1 },
+      { id: 'tatli', name: 'Tatlılar', step: 1 },
+      { id: 'icecek', name: 'İçecekler', step: 1 }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      // Pide Çeşitleri (0.5 adımlı)
+      { id: 'kiymali-pide', cat: 'pide', name: 'Kıymalı Pide', desc: 'Odun fırınında taze kıymalı pide', price: 300, icon: '🥟', active: true },
+      { id: 'kasarli-pide', cat: 'pide', name: 'Kaşarlı Pide', desc: 'Bol kaşar peynirli fırın pide', price: 300, icon: '🧀', active: true },
+      { id: 'kusbasili-pide', cat: 'pide', name: 'Kuşbaşılı Pide', desc: 'Özel kuşbaşı etli fırın pide', price: 360, icon: '🍖', active: true },
+      { id: 'kusbasili-kasarli', cat: 'pide', name: 'Kuşbaşılı Kaşarlı', desc: 'Kuşbaşı et ve kaşar uyumu', price: 400, icon: '🍽️', active: true },
+      { id: 'sucuklu-kasarli', cat: 'pide', name: 'Sucuklu Kaşarlı', desc: 'Sucuk dilimleri ve kaşarlı pide', price: 360, icon: '🍕', active: true },
+      { id: 'full-karisik-special', cat: 'pide', name: 'Full Karışık Special', desc: 'Mehmet Usta özel karışık pide', price: 400, icon: '⭐', active: true },
+      { id: 'kiymali-kasarli', cat: 'pide', name: 'Kıymalı Kaşarlı', desc: 'Kıymalı ve bol kaşarlı pide', price: 360, icon: '🔥', active: true },
+      { id: 'lahmacun', cat: 'pide', name: 'Lahmacun', desc: 'İnce açılmış çıtır lahmacun', price: 200, icon: '🫓', active: true },
+
+      // Kebap Çeşitleri (0.5 adımlı: 1 -> 1.5 -> 2 -> 2.5...)
+      { id: 'adana-kebap', cat: 'kebap', name: 'Adana Kebap', desc: 'Zırh kıyması, közlenmiş biber ve domates ile', price: 420, icon: '🍢', active: true },
+      { id: 'kofte', cat: 'kebap', name: 'Köfte', desc: 'Izgara özel harçlı köfte porsiyon', price: 420, icon: '🥩', active: true },
+      { id: 'burdur-sis', cat: 'kebap', name: 'Burdur Şiş', desc: 'Geleneksel Burdur şiş lezzeti', price: 440, icon: ' skewer'.trim(), active: true },
+      { id: 'tavuk-sis', cat: 'kebap', name: 'Tavuk Şiş', desc: 'Marine edilmiş yumuşak tavuk şiş', price: 400, icon: '🍗', active: true },
+      { id: 'kelebek', cat: 'kebap', name: 'Kelebek', desc: 'Izgara kemiksiz kelebek pirzola', price: 400, icon: '🍖', active: true },
+      { id: 'kanat', cat: 'kebap', name: 'Kanat', desc: 'Nar gibi kızarmış ızgara kanat', price: 400, icon: '🔥', active: true },
+      { id: 'karisik-izgara', cat: 'kebap', name: 'Karışık Izgara', desc: 'Seçkin ızgara çeşitlerinden özel tabak', price: 2000, icon: '👑', active: true },
+
+      // Kiremit Çeşitleri
+      { id: 'kiremitte-kofte', cat: 'kiremit', name: 'Kiremitte Köfte', desc: 'Kiremitte tereyağı ve domates soslu köfte', price: 450, icon: '🍲', active: true },
+      { id: 'kiremitte-tavuk', cat: 'kiremit', name: 'Kiremitte Tavuk', desc: 'Kiremitte sotelenmiş lezzetli tavuk', price: 450, icon: '🥘', active: true },
+      { id: 'kiremitte-kanat', cat: 'kiremit', name: 'Kiremitte Kanat', desc: 'Kiremitte ağır ağır pişmiş kanat', price: 450, icon: '🔥', active: true },
+      { id: 'kiremitte-kusbasi', cat: 'kiremit', name: 'Kiremitte Kuşbaşı', desc: 'Kiremitte özel kuşbaşı et', price: 500, icon: '🍖', active: true },
+
+      // Dürüm Çeşitleri
+      { id: 'adana-durum', cat: 'durum', name: 'Adana Dürüm', desc: 'Lavaşta taze Adana kebap dürüm', price: 250, icon: '🌯', active: true },
+      { id: 'burdur-durum', cat: 'durum', name: 'Burdur Dürüm', desc: 'Lavaşta Burdur şiş dürüm', price: 250, icon: '🌯', active: true },
+      { id: 'kofte-durum', cat: 'durum', name: 'Köfte Dürüm', desc: 'Lavaşta ızgara köfte dürüm', price: 250, icon: '🌯', active: true },
+      { id: 'tavuk-durum', cat: 'durum', name: 'Tavuk Dürüm', desc: 'Lavaşta tavuk şiş dürüm', price: 250, icon: '🌯', active: true },
+
+      // Çorba Çeşitleri
+      { id: 'mercimek-corbasi', cat: 'corba', name: 'Mercimek Çorbası', desc: 'Sıcak süzme mercimek çorbası', price: 200, icon: '🥣', active: true },
+      { id: 'ezogelin-corbasi', cat: 'corba', name: 'Ezogelin Çorbası', desc: 'Geleneksel ezogelin çorbası', price: 200, icon: '🥣', active: true },
+      { id: 'tavuk-corbasi', cat: 'corba', name: 'Tavuk Çorbası', desc: 'Ev yapımı tavuk suyu çorba', price: 250, icon: '🥣', active: true },
+
+      // Ekstralar
+      { id: 'piyaz', cat: 'ekstra', name: 'Piyaz', desc: 'Tahinli ve taze yeşillikli piyaz', price: 300, icon: '🥗', active: true },
+
+      // Tatlılar
+      { id: 'kunefe', cat: 'tatli', name: 'Künefe', desc: 'Sıcak peynirli ve fıstıklı künefe', price: 250, icon: '🍮', active: true },
+
+      // İçecekler
+      { id: 'ayran', cat: 'icecek', name: 'Ayran', desc: 'Köpüklü soğuk ayran', price: 50, icon: '🥛', active: true },
+      { id: 'salgam', cat: 'icecek', name: 'Şalgam', desc: 'Soğuk şalgam suyu', price: 50, icon: '🥤', active: true },
+      { id: 'sade-soda', cat: 'icecek', name: 'Sade Soda', desc: 'Ferahlatıcı sade maden suyu', price: 25, icon: '🫧', active: true },
+      { id: 'limonlu-soda', cat: 'icecek', name: 'Limonlu Soda', desc: 'Limon aromalı soğuk soda', price: 30, icon: '🍋', active: true },
+      { id: 'nigde-gazoz', cat: 'icecek', name: 'Niğde Gazoz', desc: 'Klasik soğuk gazoz', price: 50, icon: '🍾', active: true },
+      { id: 'kola', cat: 'icecek', name: 'Kola', desc: 'Soğuk kola', price: 80, icon: '🥤', active: true },
+      { id: 'fanta', cat: 'icecek', name: 'Fanta', desc: 'Soğuk portakallı gazlı içecek', price: 80, icon: '🍊', active: true }
+    ];
+
+    const STORAGE_KEYS = {
+      products: 'azimsefa_products_v1',
+      users: 'azimsefa_users_v1',
+      session: 'azimsefa_session_v1',
+      orders: 'azimsefa_orders_v1',
+      district: 'azimsefa_district_v1',
+      address: 'azimsefa_address_v1'
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Durum Yönetimi (İlk açılışta hiçbir kategori veya bölge seçili değildir)
+    let state = {
+      selectedCategory: null,
+      district: '',
+      address: '',
+      products: loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
+      users: loadJSON(STORAGE_KEYS.users, [
+        {
+          id: 'admin-azimsefa',
+          name: 'Mehmet Usta (Yönetici)',
+          email: ADMIN_EMAIL,
+          phone: '05439286056',
+          password: 'admin',
+          provider: 'email'
+        }
+      ]),
+      session: loadJSON(STORAGE_KEYS.session, null),
+      orders: loadJSON(STORAGE_KEYS.orders, []),
+      cart: [],
+      registerMethod: 'email',
+      pendingCode: null,
+      verifiedEmail: null,
+      adminTab: 'orders'
+    };
+
+    function getOwnerKey() {
+      if (state.session) {
+        return (state.session.email || state.session.phone || state.session.id).toLowerCase().trim();
+      }
+      let guestId = sessionStorage.getItem('azimsefa_guest_owner');
+      if (!guestId) {
+        guestId = 'guest_' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem('azimsefa_guest_owner', guestId);
+      }
+      return guestId;
+    }
+
+    function isAdminUser() {
+      return Boolean(
+        state.session &&
+        state.session.email &&
+        state.session.email.toLowerCase().trim() === ADMIN_EMAIL
+      );
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2600);
+    }
+
+    function formatTL(amount) {
+      const num = Number(amount) || 0;
+      const formatted = Number.isInteger(num) ? num : num.toFixed(2).replace('.', ',');
+      return '₺' + formatted;
+    }
+
+    // Bölge ve Adres
+    function handleDistrictChange(val) {
+      if (val && !ALLOWED_DISTRICTS.includes(val)) {
+        state.district = '';
+        document.getElementById('districtSelect').value = '';
+        showToast('Sadece seçili Antalya bölgelerine teslimat yapılmaktadır.');
+        return;
+      }
+      state.district = val;
+      saveJSON(STORAGE_KEYS.district, val);
+    }
+
+    function handleAddressChange(val) {
+      state.address = val;
+      saveJSON(STORAGE_KEYS.address, val);
+    }
+
+    // Kategori Seçimi (İlk açılışta null -> tüm kategoriler görünür, hiçbiri seçili değil)
+    function selectCategory(catId) {
+      if (state.selectedCategory === catId) {
+        state.selectedCategory = null;
+      } else {
+        state.selectedCategory = catId === 'ALL' ? null : catId;
+      }
+      renderCategoryBar();
+      renderMenu();
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = DEFAULT_CATEGORIES.map(cat => {
+        const activeClass = state.selectedCategory === cat.id ? 'active' : '';
+        return `<button class="cat-btn ${activeClass}" type="button" onclick="selectCategory('${cat.id}')">${cat.name}</button>`;
+      }).join('');
+    }
+
+    function getStepForCategory(catId) {
+      const cat = DEFAULT_CATEGORIES.find(c => c.id === catId);
+      return cat ? cat.step : 1;
+    }
+
+    function getCartItem(productId) {
+      return state.cart.find(item => item.productId === productId);
+    }
+
+    // Sepete Ekleme & 0.5 / 1 Artır-Azalt
+    function addProductToCart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || !product.active) {
+        showToast('Bu ürün şu an satışta değil.');
+        return;
+      }
+
+      const step = getStepForCategory(product.cat);
+      const existing = getCartItem(productId);
+
+      if (existing) {
+        existing.qty = Number((existing.qty + step).toFixed(2));
+        showToast(`${product.name} miktarı ${existing.qty} oldu.`);
+      } else {
+        // İlk basışta 1 olarak eklenir; sonraki basışlarda pide ve kebaplarda +0.5 ile 1.5 olur
+        state.cart.push({
+          productId: product.id,
+          name: product.name,
+          cat: product.cat,
+          price: product.price,
+          qty: 1,
+          step: step
+        });
+        showToast(`${product.name} (1) sepete eklendi.`);
+      }
+
+      updateCartUI();
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+
+      const item = state.cart[idx];
+      const nextQty = Number((item.qty + delta).toFixed(2));
+
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        item.qty = nextQty;
+      }
+      updateCartUI();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const catsToShow = state.selectedCategory
+        ? DEFAULT_CATEGORIES.filter(c => c.id === state.selectedCategory)
+        : DEFAULT_CATEGORIES;
+
+      container.innerHTML = catsToShow.map(cat => {
+        const items = state.products.filter(p => p.cat === cat.id && p.active);
+        if (!items.length) return '';
+
+        const cardsHtml = items.map(prod => {
+          const inCart = getCartItem(prod.id);
+          const stepLabel = cat.step === 0.5 ? '0.5 Porsiyon Adımlı' : '1 Adet Adımlı';
+
+          let actionHtml = `
+            <button class="btn btn-primary btn-sm" type="button" onclick="addProductToCart('${prod.id}')">
+              Sepete Ekle
+            </button>
+          `;
+
+          if (inCart) {
+            actionHtml = `
+              <div class="step-ctrl">
+                <button class="step-btn" type="button" onclick="changeCartQty('${prod.id}', -${cat.step})">−</button>
+                <span class="step-val">${inCart.qty}</span>
+                <button class="step-btn" type="button" onclick="changeCartQty('${prod.id}', ${cat.step})">+</button>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="product-card">
+              <div class="product-top">
+                <div class="product-thumb">${prod.icon || '🍽️'}</div>
+                <div class="product-info">
+                  <h4>${prod.name}</h4>
+                  <p>${prod.desc}</p>
+                  <div class="price-tag">${formatTL(prod.price)}</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <span style="font-size: 0.74rem; color: var(--text-dim);">${stepLabel}</span>
+                ${actionHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="category-block">
+            <div class="category-title">
+              <h3>${cat.name}</h3>
+              <span>${items.length} ürün</span>
+            </div>
+            <div class="products-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = state.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      document.getElementById('cartCountChip').textContent = totalItems % 1 === 0 ? totalItems : totalItems.toFixed(1);
+      document.getElementById('cartTotalText').textContent = formatTL(totalAmount);
+
+      const box = document.getElementById('cartItemsContainer');
+      if (!state.cart.length) {
+        box.innerHTML = `<div class="empty-state">Sepetiniz şu an boş. Menüden ürün ekleyebilirsiniz.</div>`;
+      } else {
+        box.innerHTML = state.cart.map(item => {
+          const lineTotal = item.price * item.qty;
+          return `
+            <div class="cart-item">
+              <div class="cart-item-top">
+                <div>
+                  <div class="cart-item-title">${item.name}</div>
+                  <div class="cart-item-sub">${formatTL(item.price)} × ${item.qty} = <strong>${formatTL(lineTotal)}</strong></div>
+                </div>
+                <button class="close-x" style="width: 26px; height: 26px; font-size: 0.85rem;" type="button" onclick="changeCartQty('${item.productId}', -${item.qty})">✕</button>
+              </div>
+              <div style="display: flex; justify-content: flex-end;">
+                <div class="step-ctrl">
+                  <button class="step-btn" type="button" onclick="changeCartQty('${item.productId}', -${item.step})">−</button>
+                  <span class="step-val">${item.qty}</span>
+                  <button class="step-btn" type="button" onclick="changeCartQty('${item.productId}', ${item.step})">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderMenu();
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartBackdrop').classList.add('open');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartBackdrop').classList.remove('open');
+    }
+
+    function closeCartOnBackdrop(e) {
+      if (e.target.id === 'cartBackdrop') closeCartDrawer();
+    }
+
+    // Sipariş Tamamlama
+    function submitOrder() {
+      if (!state.cart.length) {
+        showToast('Önce sepete ürün ekleyin.');
+        return;
+      }
+      if (!state.district || !ALLOWED_DISTRICTS.includes(state.district)) {
+        closeCartDrawer();
+        document.getElementById('districtSelect').focus();
+        showToast('Lütfen Antalya içindeki teslimat bölgesini seçin.');
+        return;
+      }
+
+      const customerName = state.session ? state.session.name : 'Misafir Müşteri';
+      const customerContact = state.session
+        ? (state.session.email || state.session.phone || '')
+        : '';
+
+      const totalAmount = state.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const newOrder = {
+        id: 'AZM-' + Math.floor(100000 + Math.random() * 900000),
+        ownerKey: getOwnerKey(),
+        customerName,
+        customerContact,
+        city: 'Antalya',
+        district: state.district,
+        address: state.address.trim() || 'Belirtilmedi',
+        items: state.cart.map(i => ({ ...i })),
+        total: totalAmount,
+        stepIndex: 0,
+        status: ORDER_STEPS[0],
+        createdAt: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.orders.unshift(newOrder);
+      saveJSON(STORAGE_KEYS.orders, state.orders);
+
+      state.cart = [];
+      updateCartUI();
+      closeCartDrawer();
+      renderUserOrders();
+      showToast('Siparişiniz alındı! Canlı takipten izleyebilirsiniz.');
+      document.getElementById('canli-takip').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Canlı Sipariş Takibi (Sadece kendi verdiği siparişleri görür)
+    function renderUserOrders() {
+      const container = document.getElementById('userOrdersContainer');
+      const badge = document.getElementById('activeUserBadge');
+
+      if (state.session) {
+        badge.textContent = `${state.session.name} (${state.session.email || state.session.phone || 'Hesap'})`;
+      } else {
+        badge.textContent = 'Kişisel Oturum Takibi';
+      }
+
+      const myOwnerKey = getOwnerKey();
+      const myOrders = state.orders.filter(o => o.ownerKey === myOwnerKey);
+
+      if (!myOrders.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Henüz canlı takipte siparişiniz yok. Sipariş verdiğinizde kendi siparişiniz burada anlık görünür.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(order => {
+        const stepsHtml = ORDER_STEPS.map((label, idx) => {
+          let cls = 'step-item';
+          if (idx < order.stepIndex) cls += ' done';
+          else if (idx === order.stepIndex) cls += ' active';
+          return `<div class="${cls}">${idx + 1}. ${label}</div>`;
+        }).join('');
+
+        const itemsSummary = order.items
+          .map(i => `${i.name} (${i.qty} × ${formatTL(i.price)})`)
+          .join(', ');
+
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <div>
+                <strong>Sipariş #${order.id}</strong>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  Saat: ${order.createdAt} • Antalya / ${order.district} (${order.address})
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="status-pill">${ORDER_STEPS[order.stepIndex] || order.status}</span>
+                <strong style="color: var(--accent-hover); font-size: 1rem;">${formatTL(order.total)}</strong>
+              </div>
+            </div>
+            <div class="steps-grid">${stepsHtml}</div>
+            <div style="font-size: 0.84rem; color: var(--text-muted);">
+              <strong>Ürünler:</strong> ${itemsSummary}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Giriş / Kaydol Modalı
+    function openAuthModal(tab = 'login') {
+      document.getElementById('authBackdrop').classList.add('open');
+      switchAuthTab(tab);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authBackdrop').classList.remove('open');
+    }
+
+    function closeAuthOnBackdrop(e) {
+      if (e.target.id === 'authBackdrop') closeAuthModal();
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('authModalTitle').textContent = isLogin ? 'Giriş Yap' : 'Yeni Hesap Oluştur';
+    }
+
+    function setRegisterMethod(method) {
+      state.registerMethod = method;
+      const isEmail = method === 'email';
+      document.getElementById('regMethodEmail').classList.toggle('active', isEmail);
+      document.getElementById('regMethodPhone').classList.toggle('active', !isEmail);
+      document.getElementById('regEmailGroup').style.display = isEmail ? 'block' : 'none';
+      document.getElementById('regPhoneGroup').style.display = isEmail ? 'none' : 'block';
+      document.getElementById('verificationCodeBox').style.display = isEmail && state.pendingCode ? 'block' : 'none';
+    }
+
+    function sendVerificationCode() {
+      const emailVal = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (!emailVal || !emailVal.includes('@')) {
+        showToast('Önce geçerli bir e-posta adresi girin.');
+        return;
+      }
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      state.pendingCode = code;
+      state.verifiedEmail = emailVal;
+      document.getElementById('generatedCodeText').textContent = code;
+      document.getElementById('verificationCodeBox').style.display = 'block';
+      showToast(`${emailVal} adresine 6 haneli kod gönderildi.`);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (!name || !password) {
+        showToast('Lütfen ad ve şifre alanlarını doldurun.');
+        return;
+      }
+
+      let email = '';
+      let phone = '';
+
+      if (state.registerMethod === 'email') {
+        email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const enteredCode = document.getElementById('regCodeInput').value.trim();
+
+        if (!email) {
+          showToast('Lütfen e-posta adresinizi girin.');
+          return;
+        }
+        if (!state.pendingCode || state.verifiedEmail !== email) {
+          showToast('Lütfen önce "Kod Gönder" butonuna basın.');
+          return;
+        }
+        if (enteredCode !== state.pendingCode) {
+          showToast('Doğrulama kodu hatalı.');
+          return;
+        }
+      } else {
+        phone = document.getElementById('regPhone').value.trim();
+        if (!phone) {
+          showToast('Lütfen telefon numaranızı girin.');
+          return;
+        }
+      }
+
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        phone,
+        password,
+        provider: state.registerMethod
+      };
+
+      state.users.push(newUser);
+      saveJSON(STORAGE_KEYS.users, state.users);
+
+      state.session = newUser;
+      saveJSON(STORAGE_KEYS.session, newUser);
+
+      state.pendingCode = null;
+      state.verifiedEmail = null;
+      document.getElementById('registerForm').reset();
+      document.getElementById('verificationCodeBox').style.display = 'none';
+
+      closeAuthModal();
+      updateAuthUI();
+      renderUserOrders();
+      showToast(`Hoş geldiniz, ${name}!`);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      // Yönetici hesabı doğrudan şifre ile giriş yapabilir
+      if (identifier === ADMIN_EMAIL && password === 'admin') {
+        const adminSession = state.users.find(u => u.email.toLowerCase() === ADMIN_EMAIL) || {
+          id: 'admin-azimsefa',
+          name: 'Azim Sefa Yönetici',
+          email: ADMIN_EMAIL,
+          password: 'admin'
+        };
+        state.session = adminSession;
+        saveJSON(STORAGE_KEYS.session, adminSession);
+        closeAuthModal();
+        updateAuthUI();
+        renderUserOrders();
+        showToast('Yönetici hesabıyla giriş yapıldı.');
+        return;
+      }
+
+      const found = state.users.find(u => {
+        const matchName = u.name && u.name.toLowerCase() === identifier;
+        const matchEmail = u.email && u.email.toLowerCase() === identifier;
+        const matchPhone = u.phone && u.phone.replace(/\s+/g, '') === identifier.replace(/\s+/g, '');
+        return (matchName || matchEmail || matchPhone) && u.password === password;
+      });
+
+      if (!found) {
+        showToast('Bilgiler eşleşmedi. Ad, e-posta veya telefon ile şifrenizi kontrol edin.');
+        return;
+      }
+
+      state.session = found;
+      saveJSON(STORAGE_KEYS.session, found);
+      closeAuthModal();
+      updateAuthUI();
+      renderUserOrders();
+      showToast(`Giriş başarılı: ${found.name}`);
+    }
+
+    function loginWithGoogleDemo() {
+      const googleUser = {
+        id: 'google_' + Date.now(),
+        name: 'Google Kullanıcısı',
+        email: 'musteri.google@gmail.com',
+        phone: '',
+        password: '',
+        provider: 'google'
+      };
+      state.session = googleUser;
+      saveJSON(STORAGE_KEYS.session, googleUser);
+      closeAuthModal();
+      updateAuthUI();
+      renderUserOrders();
+      showToast('Google ile giriş yapıldı.');
+    }
+
+    function logoutUser() {
+      state.session = null;
+      localStorage.removeItem(STORAGE_KEYS.session);
+      updateAuthUI();
+      renderUserOrders();
+      showToast('Çıkış yapıldı.');
+    }
+
+    function updateAuthUI() {
+      const authBtn = document.getElementById('authBtn');
+      const adminBtn = document.getElementById('adminBtn');
+
+      if (state.session) {
+        authBtn.textContent = `Çıkış (${state.session.name.split(' ')[0]})`;
+        authBtn.onclick = logoutUser;
+      } else {
+        authBtn.textContent = 'Giriş / Kaydol';
+        authBtn.onclick = () => openAuthModal('login');
+      }
+
+      adminBtn.style.display = isAdminUser() ? 'inline-flex' : 'none';
+    }
+
+    // Yönetici Paneli (Yalnızca Azimsefapks.1907@gmail.com ile erişilebilir)
+    function openAdminModal() {
+      if (!isAdminUser()) {
+        showToast('Yönetici paneli sadece Azimsefapks.1907@gmail.com hesabına açıktır.');
+        openAuthModal('login');
+        return;
+      }
+      document.getElementById('adminBackdrop').classList.add('open');
+      renderAdminPanel();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminBackdrop').classList.remove('open');
+    }
+
+    function closeAdminOnBackdrop(e) {
+      if (e.target.id === 'adminBackdrop') closeAdminModal();
+    }
+
+    function renderAdminPanel() {
+      const body = document.getElementById('adminModalBody');
+      const ordersTabActive = state.adminTab === 'orders';
+
+      const tabsHtml = `
+        <div class="tabs-row">
+          <button class="tab-btn ${ordersTabActive ? 'active' : ''}" type="button" onclick="state.adminTab='orders'; renderAdminPanel();">
+            Gelen Siparişler (${state.orders.length})
+          </button>
+          <button class="tab-btn ${!ordersTabActive ? 'active' : ''}" type="button" onclick="state.adminTab='menu'; renderAdminPanel();">
+            Menü &amp; Fiyat Yönetimi
+          </button>
+        </div>
+      `;
+
+      if (ordersTabActive) {
+        if (!state.orders.length) {
+          body.innerHTML = tabsHtml + `<div class="empty-state">Henüz gelen sipariş bulunmuyor.</div>`;
+          return;
+        }
+
+        const rows = state.orders.map(order => {
+          const optionsHtml = ORDER_STEPS.map((st, i) =>
+            `<option value="${i}" ${order.stepIndex === i ? 'selected' : ''}>${st}</option>`
+          ).join('');
+
+          const itemsText = order.items.map(i => `${i.name} (${i.qty})`).join(', ');
+
+          return `
+            <tr>
+              <td>
+                <strong>#${order.id}</strong><br />
+                <span style="color: var(--text-muted); font-size: 0.78rem;">${order.createdAt}</span>
+              </td>
+              <td>
+                <strong>${order.customerName}</strong><br />
+                <span style="color: var(--text-muted); font-size: 0.78rem;">${order.customerContact || 'İletişim yok'}</span><br />
+                <span style="color: var(--accent-hover); font-size: 0.78rem;">Antalya / ${order.district}</span>
+                <div style="font-size: 0.76rem; color: var(--text-dim);">${order.address}</div>
+              </td>
+              <td>${itemsText}</td>
+              <td><strong>${formatTL(order.total)}</strong></td>
+              <td>
+                <select class="select" style="padding: 6px 8px; font-size: 0.8rem;" onchange="updateOrderStatus('${order.id}', this.value)">
+                  ${optionsHtml}
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        body.innerHTML = tabsHtml + `
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Sipariş</th>
+                  <th>Müşteri &amp; Bölge</th>
+                  <th>Ürünler</th>
+                  <th>Tutar</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const menuRows = state.products.map(prod => `
+          <tr>
+            <td><strong>${prod.name}</strong></td>
+            <td style="text-transform: uppercase; color: var(--text-muted); font-size: 0.76rem;">${prod.cat}</td>
+            <td>
+              <input class="input" id="price_${prod.id}" type="number" min="1" step="1" value="${prod.price}" style="width: 100px; padding: 6px 8px;" />
+            </td>
+            <td>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="toggleProductActive('${prod.id}')">
+                ${prod.active ? 'Aktif' : 'Pasif'}
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-primary btn-sm" type="button" onclick="saveProductPrice('${prod.id}')">
+                Kaydet
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        body.innerHTML = tabsHtml + `
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Kategori</th>
+                  <th>Fiyat (₺)</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>${menuRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function updateOrderStatus(orderId, stepIdxStr) {
+      const idx = Number(stepIdxStr);
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.stepIndex = idx;
+      order.status = ORDER_STEPS[idx] || ORDER_STEPS[0];
+      saveJSON(STORAGE_KEYS.orders, state.orders);
+      renderUserOrders();
+      showToast(`Sipariş #${orderId} durumu "${order.status}" olarak güncellendi.`);
+    }
+
+    function saveProductPrice(productId) {
+      const input = document.getElementById('price_' + productId);
+      const nextPrice = Number(input.value);
+      if (!nextPrice || nextPrice <= 0) {
+        showToast('Geçerli bir fiyat girin.');
+        return;
+      }
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.price = nextPrice;
+      saveJSON(STORAGE_KEYS.products, state.products);
+      renderMenu();
+      updateCartUI();
+      showToast(`${prod.name} fiyatı ${formatTL(nextPrice)} olarak güncellendi.`);
+    }
+
+    function toggleProductActive(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.active = !prod.active;
+      saveJSON(STORAGE_KEYS.products, state.products);
+      renderMenu();
+      renderAdminPanel();
+      showToast(`${prod.name} ${prod.active ? 'aktif' : 'pasif'} yapıldı.`);
+    }
+
+    // Başlangıç Render
+    function initApp() {
+      document.getElementById('districtSelect').value = '';
+      document.getElementById('streetAddress').value = '';
+      renderCategoryBar();
+      renderMenu();
+      updateCartUI();
+      updateAuthUI();
+      renderUserOrders();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
